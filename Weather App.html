@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+width:320px;
+}
+
+input{
+padding:10px;
+width:200px;
+border-radius:6px;
+border:1px solid #ccc;
+margin:10px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0077ff;
+}
+
+.result{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Weather App</h1>
+
+<input type="text" id="cityInput" placeholder="Enter city name">
+<br>
+
+<button onclick="getWeather()">Get Weather</button>
+
+<div class="result">
+<h2 id="city"></h2>
+<p id="temperature"></p>
+<p id="condition"></p>
+</div>
+
+</div>
+
+<script>
+
+async function getWeather(){
+
+let city = document.getElementById("cityInput").value;
+
+if(city === ""){
+alert("Please enter a city name");
+return;
+}
+
+let api = `http://api.weatherapi.com/v1/current.json?key=bc50232e1578445484c163703261603&q=${city}&aqi=yes`;
+
+try{
+
+let response = await fetch(api);
+let data = await response.json();
+
+document.getElementById("city").innerText =
+data.location.name + ", " + data.location.country;
+
+document.getElementById("temperature").innerText =
+"Temperature: " + data.current.temp_c + " °C";
+
+document.getElementById("condition").innerText =
+"Weather: " + data.current.condition.text;
+
+}
+
+catch(error){
+alert("Error fetching weather data");
+}
+
+}
+
+</script>
+
+</body>
+</html>
